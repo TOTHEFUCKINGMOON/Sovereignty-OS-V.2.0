@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOVEREIGN OS // AVATAR HUD v2.0</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --bg-color: #03050a;
+            --panel-bg: rgba(10, 17, 35, 0.75);
+            --panel-border: #00f3ff;
+            --text-main: #ffffff;
+            --text-dim: #8ab4f8;
+            --neon-cyan: #00f3ff;
+            --neon-blue: #0066ff;
+            --alert-gold: #ffb700;
+            --alert-red: #ff3366;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Rajdhani', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 50% 50%, rgba(0, 243, 255, 0.05) 0%, transparent 70%),
+                linear-gradient(rgba(0, 243, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 243, 255, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 30px 30px, 30px 30px;
+            padding: 15px;
+        }
+
+        /* Top Header / Status Bar */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--neon-cyan);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(0, 243, 255, 0.2);
+        }
+
+        .os-title {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1.5rem;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 8px var(--neon-cyan);
+            letter-spacing: 2px;
+        }
+
+        .status-indicators {
+            display: flex;
+            gap: 20px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.9rem;
+        }
+
+        .status-tag {
+            background: rgba(0, 243, 255, 0.1);
+            padding: 4px 10px;
+            border: 1px solid var(--neon-cyan);
+            border-radius: 2px;
+        }
+
+        .pulse {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: #00ff66;
+            border-radius: 50%;
+            margin-right: 5px;
+            box-shadow: 0 0 8px #00ff66;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+        /* Main Grid Layout */
+        .hud-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr 1fr;
+            gap: 15px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 1100px) {
+            .hud-grid { grid-template-columns: 1fr; }
+        }
+
+        /* Panels Style */
+        .panel {
+            background: var(--panel-bg);
+            border: 1px solid rgba(0, 243, 255, 0.4);
+            border-radius: 4px;
+            padding: 15px;
+            position: relative;
+            backdrop-filter: blur(5px);
+            box-shadow: inset 0 0 15px rgba(0, 243, 255, 0.05);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .panel:hover {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.2), inset 0 0 15px rgba(0, 243, 255, 0.1);
+        }
+
+        .panel::before, .panel::after {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-color: var(--neon-cyan);
+            border-style: solid;
+        }
+
+        .panel::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+        .panel::after { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+        .panel-title {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1.1rem;
+            color: var(--neon-cyan);
+            border-bottom: 1px dashed rgba(0, 243, 255, 0.3);
+            padding-bottom: 5px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* Mantra Override (Coupe-circuit) */
+        .override-box {
+            background: linear-gradient(135deg, rgba(255, 183, 0, 0.15) 0%, rgba(255, 51, 102, 0.15) 100%);
+            border: 1px solid var(--alert-gold);
+            padding: 12px;
+            border-radius: 4px;
+            text-align: center;
+            margin-bottom: 15px;
+            box-shadow: 0 0 10px rgba(255, 183, 0, 0.2);
+        }
+
+        .override-title {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--alert-gold);
+            letter-spacing: 2px;
+            margin-bottom: 4px;
+        }
+
+        .override-text {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #ffffff;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+            letter-spacing: 0.5px;
+        }
+
+        /* Lists & Items */
+        .list-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 1.05rem;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 6px 10px;
+            border-left: 3px solid var(--neon-blue);
+        }
+
+        .list-item.gold { border-left-color: var(--alert-gold); }
+        .list-item.cyan { border-left-color: var(--neon-cyan); }
+
+        .list-icon {
+            margin-right: 10px;
+            color: var(--neon-cyan);
+            font-weight: bold;
+        }
+
+        /* Center Column - Avatar */
+        .avatar-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .avatar-glow {
+            position: relative;
+            width: 260px;
+            height: 380px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* SVG Wireframe Avatar */
+        .avatar-svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 0 12px var(--neon-cyan));
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .avatar-stats {
+            width: 100%;
+            margin-top: 10px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .stat-bar-box {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            padding: 6px 10px;
+        }
+
+        .stat-label {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .stat-bar {
+            height: 4px;
+            background: #102040;
+            margin-top: 4px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-fill {
+            height: 100%;
+            background: var(--neon-cyan);
+            box-shadow: 0 0 6px var(--neon-cyan);
+        }
+
+        /* Radar Chart Canvas */
+        .chart-container {
+            width: 100%;
+            height: 250px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        /* Bottom Clusters Grid */
+        .clusters-grid {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 1100px) {
+            .clusters-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 600px) {
+            .clusters-grid { grid-template-columns: 1fr; }
+        }
+
+        .cluster-card {
+            background: rgba(10, 20, 40, 0.8);
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            border-top: 3px solid var(--neon-cyan);
+            padding: 10px;
+            transition: all 0.2s ease;
+        }
+
+        .cluster-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 5px 15px rgba(0, 243, 255, 0.2);
+        }
+
+        .cluster-name {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--neon-cyan);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+
+        .cluster-iam {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            margin-bottom: 6px;
+            line-height: 1.3;
+        }
+
+        .cluster-iwill {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #ffffff;
+            background: rgba(0, 243, 255, 0.1);
+            padding: 4px 6px;
+            border-left: 2px solid var(--neon-cyan);
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="os-title">⚡ SOVEREIGN_OS // HUD v2.0</div>
+        <div class="status-indicators">
+            <div class="status-tag"><span class="pulse"></span>SYS: ONLINE</div>
+            <div class="status-tag">PROTOCOL: ZERO DOPAMINE</div>
+            <div class="status-tag">MODE: LASER-FOCUSED</div>
+        </div>
+    </header>
+
+    <div class="hud-grid">
+
+        <div class="left-col">
+            <div class="override-box">
+                <div class="override-title">[ INTERRUPTEUR DE DOUTE // IRREVOCABLE ]</div>
+                <div class="override-text">"Je sais que rien n'est parfait.<br>Ma décision d'avancer est irrévocable."</div>
+            </div>
+
+            <div class="panel" style="margin-bottom: 15px;">
+                <div class="panel-title"><span>SOP // Matin & Soir (3 Min)</span><span>[ALPHA/THETA]</span></div>
+                <div class="list-item cyan">
+                    <span class="list-icon">5x</span>
+                    <div><strong>CORE:</strong> "Je suis Souverain de mon énergie, mon discernement est juste et tranchant."</div>
+                </div>
+                <div class="list-item cyan">
+                    <span class="list-icon">5x</span>
+                    <div><strong>BUILDING:</strong> "Chaque action valide mon niveau d'exigence."</div>
+                </div>
+                <div class="list-item cyan">
+                    <span class="list-icon">2m</span>
+                    <div><strong>VISUALISATION:</strong> Scène fondatrice (Ring + Laptop + Qi).</div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-title"><span>Schéma des Seuils</span><span>[RISK MANAGEMENT]</span></div>
+                <div style="margin-bottom: 10px;">
+                    <div style="color: var(--alert-gold); font-family: 'Share Tech Mono'; font-size: 0.85rem; margin-bottom: 4px;">▲ CEILING (EXPANSION ILLIMITÉE)</div>
+                    <div style="font-size: 0.95rem; padding-left: 8px; border-left: 2px solid var(--alert-gold); color: #fff;">
+                        Normalisation clinique des gains (+20k$ = ennuyeux/standard). Zéro émotion, exécution pure.
+                    </div>
+                </div>
+                <div>
+                    <div style="color: var(--neon-cyan); font-family: 'Share Tech Mono'; font-size: 0.85rem; margin-bottom: 4px;">▼ FLOOR (STOP-LOSS IDENTITAIRE)</div>
+                    <div class="list-item" style="margin-bottom: 4px; font-size: 0.95rem;">I AM HEALTHY | I AM WEALTHY</div>
+                    <div class="list-item" style="margin-bottom: 4px; font-size: 0.95rem;">I AM CALM | I AM INTELLIGENT</div>
+                    <div class="list-item" style="margin-bottom: 0; font-size: 0.95rem;">I AM CAPABLE</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel avatar-container">
+            <div class="panel-title" style="width: 100%;"><span>AVATAR // SOVEREIGN ARCHITECT</span><span>[LVL: MAX]</span></div>
+            
+            <div class="avatar-glow">
+                <svg class="avatar-svg" viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+                    <g stroke="#00f3ff" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="100,20 118,35 118,65 100,80 82,65 82,35" fill="rgba(0, 243, 255, 0.1)"/>
+                        <line x1="100" y1="20" x2="100" y2="80"/>
+                        <line x1="82" y1="50" x2="118" y2="50"/>
+                        <polygon points="100,90 145,110 135,180 100,200 65,180 55,110" fill="rgba(0, 102, 255, 0.1)"/>
+                        <line x1="100" y1="90" x2="100" y2="200"/>
+                        <line x1="65" y1="135" x2="135" y2="135"/>
+                        <polyline points="145,110 165,140 155,190"/>
+                        <polyline points="55,110 35,140 45,190"/>
+                        <polyline points="85,190 80,250 85,285"/>
+                        <polyline points="115,190 120,250 115,285"/>
+                        <circle cx="100" cy="50" r="3" fill="#ffffff"/>
+                        <circle cx="100" cy="135" r="4" fill="#00ff66" stroke="none"/>
+                        <circle cx="100" cy="180" r="4" fill="#ffb700" stroke="none"/>
+                    </g>
+                </svg>
+            </div>
+
+            <div class="avatar-stats">
+                <div class="stat-bar-box">
+                    <div class="stat-label"><span>QI ENERGY (FLOW)</span><span>100%</span></div>
+                    <div class="stat-bar"><div class="stat-fill" style="width: 100%;"></div></div>
+                </div>
+                <div class="stat-bar-box">
+                    <div class="stat-label"><span>DISCIPLINE (MO PAI)</span><span>100%</span></div>
+                    <div class="stat-bar"><div class="stat-fill" style="width: 100%; background: #00ff66; box-shadow: 0 0 6px #00ff66;"></div></div>
+                </div>
+                <div class="stat-bar-box">
+                    <div class="stat-label"><span>SCALPING FOCUS</span><span>LASER</span></div>
+                    <div class="stat-bar"><div class="stat-fill" style="width: 100%; background: #ffb700; box-shadow: 0 0 6px #ffb700;"></div></div>
+                </div>
+                <div class="stat-bar-box">
+                    <div class="stat-label"><span>STRIKING POWER</span><span>MAX</span></div>
+                    <div class="stat-bar"><div class="stat-fill" style="width: 100%; background: #ff3366; box-shadow: 0 0 6px #ff3366;"></div></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="right-col">
+            <div class="panel" style="margin-bottom: 15px;">
+                <div class="panel-title"><span>Radar Évolutif</span><span>[BIG FIVE / PILIERS]</span></div>
+                <div class="chart-container">
+                    <canvas id="skillsRadar"></canvas>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-title"><span>Architecture du Noyau</span><span>[18 TRAITS]</span></div>
+                <div class="list-item" style="font-size: 0.95rem;">
+                    <span class="list-icon">▪</span>
+                    <div><strong>Pragmatisme Radical :</strong> L'action imparfaite domine l'inertie parfaite.</div>
+                </div>
+                <div class="list-item" style="font-size: 0.95rem;">
+                    <span class="list-icon">▪</span>
+                    <div><strong>Complétion :</strong> Exécution jusqu'à la ligne d'arrivée, sans dévier.</div>
+                </div>
+                <div class="list-item" style="font-size: 0.95rem; margin-bottom: 0;">
+                    <span class="list-icon">▪</span>
+                    <div><strong>Souveraineté :</strong> Discernement tranchant, bouclier thermique émotionnel.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="clusters-grid">
+            <div class="cluster-card">
+                <div class="cluster-name">01 // Richesse & Capital</div>
+                <div class="cluster-iam">I am intelligent.<br>I am consistent.<br>I am focused.</div>
+                <div class="cluster-iwill">► I command absolute financial abundance.</div>
+            </div>
+            <div class="cluster-card">
+                <div class="cluster-name">02 // Scalping Mastery</div>
+                <div class="cluster-iam">I am flowing.<br>I am calm.<br>I am a calculator.</div>
+                <div class="cluster-iwill">► I execute every trade with World Cup mastery.</div>
+            </div>
+            <div class="cluster-card">
+                <div class="cluster-name">03 // Mo Pai Qi</div>
+                <div class="cluster-iam">I am disciplined.<br>I am patient.<br>I am mastering.</div>
+                <div class="cluster-iwill">► I embody the uncontested power of Mo Pai.</div>
+            </div>
+            <div class="cluster-card">
+                <div class="cluster-name">04 // Kickboxing Ring</div>
+                <div class="cluster-iam">I am indefectible.<br>I am strong.<br>I am fast.</div>
+                <div class="cluster-iwill">► I reign supreme in the ring as champion.</div>
+            </div>
+            <div class="cluster-card">
+                <div class="cluster-name">05 // Global Impact</div>
+                <div class="cluster-iam">I am powerful.<br>I am influence.<br>I am love & forgiveness.</div>
+                <div class="cluster-iwill">► I will change the world.</div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const ctx = document.getElementById('skillsRadar').getContext('2d');
+        const skillsRadar = new Chart(ctx, {
+            type: 'radar',
+            data: {
+                labels: ['Trading World Cup', 'Mo Pai Qi', 'Kickboxing Mastery', 'Abundance / Capital', 'Global Impact'],
+                datasets: [{
+                    label: 'Sovereign Level',
+                    data: [100, 95, 95, 100, 90],
+                    backgroundColor: 'rgba(0, 243, 255, 0.2)',
+                    borderColor: '#00f3ff',
+                    pointBackgroundColor: '#ffffff',
+                    pointBorderColor: '#00f3ff',
+                    pointHoverBackgroundColor: '#00ff66',
+                    pointHoverBorderColor: '#00ff66',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        angleLines: { color: 'rgba(0, 243, 255, 0.2)' },
+                        grid: { color: 'rgba(0, 243, 255, 0.2)' },
+                        pointLabels: {
+                            color: '#8ab4f8',
+                            font: { family: 'Share Tech Mono', size: 11 }
+                        },
+                        ticks: { display: false, max: 100, min: 0 }
+                    }
+                },
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
