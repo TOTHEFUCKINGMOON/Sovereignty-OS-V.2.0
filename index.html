@@ -3,7 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SOVEREIGN OS // MINIMALIST-REAL HUD</title>
+    <title>SOVEREIGN OS // REALIST HUMAN HUD</title>
+    <!-- Police Souveraine : Cinzel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg: #000000;
@@ -18,146 +22,302 @@
         body {
             background-color: var(--bg);
             color: var(--text-main);
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.5;
-            padding: 20px 10px;
+            font-family: 'Cinzel', serif;
+            line-height: 1.6;
+            padding: 30px 15px;
             max-width: 1100px;
             margin: 0 auto;
         }
 
         /* --- 1. LE PLAFOND --- */
-        .ceiling-section { text-align: center; padding-bottom: 20px; border-bottom: 1px solid var(--border-line); margin-bottom: 30px; }
-        .ceiling-phrase { font-size: 2.2rem; font-weight: 300; letter-spacing: 1px; color: var(--text-main); }
+        .ceiling-section { 
+            text-align: center; 
+            padding-bottom: 25px; 
+            border-bottom: 1px solid var(--border-line); 
+            margin-bottom: 40px; 
+        }
+        .ceiling-label {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--blue-accent);
+            margin-bottom: 8px;
+        }
+        .ceiling-phrase { 
+            font-size: 2.2rem; 
+            font-weight: 400; 
+            letter-spacing: 2px; 
+            color: var(--text-main); 
+        }
 
-        /* --- 2. AVATAR RÉALISTE & AURA RUSSES (NAVIGATION) --- */
+        /* --- 2. AVATAR HUMAIN RÉALISTE & AURA RUSSES --- */
         .avatar-section {
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             position: relative;
-            margin-bottom: 40px;
-            height: 500px; /* Espace pour l'aura flottante */
+            margin-bottom: 50px;
+            min-height: 580px;
         }
 
-        /* Avatar Container (Central) */
-        .avatar-container { width: 300px; height: 450px; display: flex; justify-content: center; align-items: center; position: relative; z-index: 2; }
-        .avatar-svg { width: 100%; height: 100%; filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.15)); }
+        .avatar-container { 
+            width: 340px; 
+            height: 500px; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            position: relative; 
+            z-index: 2; 
+        }
+        
+        .avatar-svg { 
+            width: 100%; 
+            height: 100%; 
+            filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.3)); 
+        }
 
-        /* AURA ITEMS (FLOATING TEXT) */
+        /* AURA ITEMS (FLOTTEMENT DOUX) */
         .aura-item {
             position: absolute;
-            font-size: 1rem;
-            font-weight: 400;
+            font-size: 0.95rem;
+            font-weight: 600;
             letter-spacing: 2px;
             color: var(--text-main);
-            transition: all 0.5s ease-in-out;
+            transition: opacity 0.4s ease, transform 0.4s ease;
             opacity: 1;
             transform: translateX(0);
             z-index: 1;
             white-space: nowrap;
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
         }
 
-        /* Keyframes pour FLOTTER douceument */
-        @keyframes float_mild {
-            0%, 100% { transform: translateY(0); opacity: 1; }
-            50% { transform: translateY(-5px); opacity: 0.8; }
+        @keyframes float_aura {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
         }
 
-        /* Application de l'animation de flottaison douce */
-        .aura-item { animation: float_mild 4s ease-in-out infinite; }
-        
-        /* Ajustements d'animation individuels pour décaler le rythme */
-        .pos-1 { animation-delay: 0.1s; }
-        .pos-2 { animation-delay: 1.1s; }
-        .pos-3 { animation-delay: 0.5s; }
-        .pos-4 { animation-delay: 1.5s; }
-        .pos-5 { animation-delay: 0.8s; }
+        .aura-item { animation: float_aura 5s ease-in-out infinite; }
+        .pos-1 { animation-delay: 0.2s; }
+        .pos-2 { animation-delay: 1.4s; }
+        .pos-3 { animation-delay: 0.7s; }
+        .pos-4 { animation-delay: 1.9s; }
+        .pos-5 { animation-delay: 1.0s; }
 
-        /* Keyframes pour SWEEP (Disparition) */
-        .sweep-left-out { opacity: 0; transform: translateX(-30px); }
-        .sweep-right-out { opacity: 0; transform: translateX(30px); }
-        /* Keyframes pour APPEARANCE (Entrée) */
-        .sweep-in-pre { opacity: 0; transform: translateX(30px); } /* Vient de la droite */
-        .sweep-in-active { opacity: 1; transform: translateX(0); }
+        /* EFFETS DE SWIPE (DISPARITION / APPARITION) */
+        .sweep-left-out { opacity: 0 !important; transform: translateX(-40px) !important; }
+        .sweep-right-out { opacity: 0 !important; transform: translateX(40px) !important; }
+        .sweep-in-pre-right { opacity: 0; transform: translateX(40px); }
+        .sweep-in-pre-left { opacity: 0; transform: translateX(-40px); }
+        .sweep-in-active { opacity: 1 !important; transform: translateX(0) !important; }
 
-        /* NAVIGATION LAYER (FLÈCHES) */
-        .nav-section { display: flex; align-items: center; justify-content: center; gap: 15px; margin-top: 5px; font-family: 'Courier New', Courier, monospace; }
-        .nav-btn { background: none; border: none; color: var(--blue-accent); font-size: 1.5rem; cursor: pointer; opacity: 0.6; transition: opacity 0.2s; }
-        .nav-btn:hover { opacity: 1; }
-        .layer-title { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 3px; color: var(--text-muted); width: 250px; text-align: center; }
+        /* NAVIGATION COUCHES (FLÈCHES) */
+        .nav-section { 
+            display: flex; 
+            flex-direction: column;
+            align-items: center; 
+            justify-content: center; 
+            margin-top: 10px; 
+            z-index: 10;
+        }
+        .layer-title { 
+            font-size: 0.85rem; 
+            text-transform: uppercase; 
+            letter-spacing: 4px; 
+            color: var(--blue-accent); 
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        .arrows-box {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+        .nav-btn { 
+            background: none; 
+            border: none; 
+            color: var(--text-main); 
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1.8rem; 
+            cursor: pointer; 
+            opacity: 0.5; 
+            transition: opacity 0.2s, color 0.2s, transform 0.2s; 
+            padding: 0 10px;
+        }
+        .nav-btn:hover { opacity: 1; color: var(--blue-accent); transform: scale(1.1); }
 
         /* --- 3. BLOCS ACTIFS --- */
-        .active-blocks-section { text-align: center; margin-bottom: 50px; padding: 30px 0; border-top: 1px solid var(--border-line); border-bottom: 1px solid var(--border-line); }
-        .block-type { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 3px; color: var(--blue-accent); margin-bottom: 8px; }
-        .block-content { font-size: 1.5rem; font-weight: 400; color: var(--text-main); letter-spacing: 0.5px; }
-        .cycle-info { font-size: 0.8rem; color: var(--text-muted); margin-top: 6px; }
+        .active-blocks-section { 
+            text-align: center; 
+            margin-bottom: 60px; 
+            padding: 35px 0; 
+            border-top: 1px solid var(--border-line); 
+            border-bottom: 1px solid var(--border-line); 
+        }
+        .block-type { 
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.75rem; 
+            text-transform: uppercase; 
+            letter-spacing: 3px; 
+            color: var(--blue-accent); 
+            margin-bottom: 8px; 
+        }
+        .block-content { font-size: 1.4rem; font-weight: 600; color: var(--text-main); letter-spacing: 1px; }
+        .cycle-info { font-family: 'Share Tech Mono', monospace; font-size: 0.8rem; color: var(--text-muted); margin-top: 6px; }
 
         /* --- 4. I AM / I WILL --- */
-        .goal-row { display: grid; grid-template-columns: 180px 1fr 1fr; align-items: baseline; padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
-        .goal-name { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px; color: var(--blue-accent); }
-        .iam-text { font-size: 1rem; color: var(--text-muted); padding-right: 20px; }
-        .iwill-text { font-size: 1.05rem; color: var(--text-main); font-weight: 500; }
+        .section-title {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--blue-accent);
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: 600;
+        }
+        .goal-row { 
+            display: grid; 
+            grid-template-columns: 180px 1fr 1fr; 
+            align-items: baseline; 
+            padding: 15px 0; 
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08); 
+        }
+        .goal-name { font-size: 0.95rem; text-transform: uppercase; letter-spacing: 2px; color: var(--blue-accent); font-weight: 600; }
+        .iam-text { font-size: 0.95rem; color: var(--text-muted); padding-right: 20px; font-family: -apple-system, sans-serif; }
+        .iwill-text { font-size: 1.05rem; color: var(--text-main); font-weight: 600; letter-spacing: 0.5px; }
 
         /* --- 5. TABLEAU ROADMAP --- */
-        table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem; margin-bottom: 50px; }
-        th { padding: 12px 15px; border-bottom: 1px solid var(--blue-accent); color: var(--blue-accent); font-weight: 600; text-transform: uppercase; font-size: 0.75rem; }
+        table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem; margin-bottom: 60px; font-family: -apple-system, sans-serif; }
+        th { font-family: 'Cinzel', serif; padding: 12px 15px; border-bottom: 1px solid var(--blue-accent); color: var(--blue-accent); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; font-size: 0.8rem; }
         td { padding: 18px 15px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); vertical-align: top; color: var(--text-muted); }
-        .td-timeline { font-weight: 600; color: var(--text-main); white-space: nowrap; width: 150px; }
-        .td-block { color: var(--text-main); font-style: italic; }
+        .td-timeline { font-family: 'Cinzel', serif; font-weight: 600; color: var(--text-main); white-space: nowrap; width: 150px; }
+        .td-block { color: var(--text-main); font-style: italic; font-weight: 500; }
 
         /* --- 6. SOP MINIMALISTE --- */
-        .sop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 20px; }
-        .sop-title { font-size: 0.85rem; text-transform: uppercase; color: var(--text-main); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+        .sop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 20px; font-family: -apple-system, sans-serif; }
+        .sop-title { font-family: 'Cinzel', serif; font-size: 0.95rem; text-transform: uppercase; color: var(--text-main); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; font-weight: 600; letter-spacing: 1px; }
         .sop-title::before { content: ''; display: inline-block; width: 6px; height: 6px; background-color: var(--blue-accent); }
         .sop-content { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
         .sop-content strong { color: var(--text-main); font-weight: 600; }
+
+        @media (max-width: 800px) {
+            .goal-row { grid-template-columns: 1fr; gap: 8px; }
+            .sop-grid { grid-template-columns: 1fr; gap: 25px; }
+            .aura-item { font-size: 0.8rem; }
+        }
     </style>
 </head>
 <body>
 
+    <!-- 1. LE PLAFOND -->
     <header class="ceiling-section">
+        <div class="ceiling-label">[ Le Plafond // Abondance & Mérite ]</div>
         <div class="ceiling-phrase">“Why I deserve to reach all my goals.”</div>
     </header>
 
+    <!-- 2. AVATAR HUMAIN RÉALISTE & AURA RUSSES -->
     <section class="avatar-section">
         <div class="avatar-container">
-            <svg class="avatar-svg" viewBox="0 0 200 400" xmlns="http://www.w3.org/2000/svg">
-                <g stroke="#ffffff" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M 100 40 Q 116 40 116 56 Q 116 72 100 72 Q 84 72 84 56 Q 84 40 100 40"/>
-                    <path d="M 88 71 Q 100 78 112 71"/>
-                    <path d="M 68 85 Q 85 75 100 75 Q 115 75 132 85"/>
-                    <path d="M 68 85 L 75 150 Q 85 145 100 145 Q 115 145 125 150 L 132 85"/>
-                    <path d="M 100 75 L 100 200" stroke="rgba(255,255,255,0.08)"/> <path d="M 80 100 Q 100 95 120 100 M 80 115 Q 100 110 120 115 M 80 130 Q 100 125 120 130" stroke="rgba(255,255,255,0.15)"/> <path d="M 75 150 L 70 205 L 130 205 L 125 150"/>
-                    <path d="M 68 85 Q 52 140 48 190 Q 45 220 50 235"/> <path d="M 75 150 Q 62 160 58 200 Q 56 215 58 230"/> <path d="M 132 85 Q 148 140 152 190 Q 155 220 150 235"/> <path d="M 125 150 Q 138 160 142 200 Q 144 215 142 230"/> <path d="M 50 235 Q 46 245 46 255 Q 46 265 52 265"/> <path d="M 150 235 Q 154 245 154 255 Q 154 265 148 265"/> <path d="M 70 205 Q 65 290 68 370 Q 62 385 62 390"/> <path d="M 85 205 Q 85 290 82 370 L 75 390"/> <path d="M 130 205 Q 135 290 132 370 Q 138 385 138 390"/> <path d="M 115 205 Q 115 290 118 370 L 125 390"/> <circle cx="100" cy="56" r="1.5" fill="#3b82f6" stroke="none"/>
-                    <circle cx="100" cy="120" r="2.5" fill="#3b82f6" stroke="none"/>
-                    <circle cx="100" cy="180" r="3.5" fill="#3b82f6" stroke="none"/>
+            <!-- Tracé SVG continu et anatomique d'une silhouette athlétique masculine réaliste -->
+            <svg class="avatar-svg" viewBox="0 0 300 500" xmlns="http://www.w3.org/2000/svg">
+                <g stroke="#ffffff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <!-- Contour complet de l'homme musclé : tête, trapèzes, épaules, bras, doigts, torse, cuisses, mollets -->
+                    <path d="
+                        M 150 20
+                        C 160 20, 168 28, 168 42
+                        C 168 54, 164 62, 162 66
+                        C 165 72, 175 76, 192 84
+                        C 205 90, 215 95, 222 105
+                        C 228 114, 230 128, 228 142
+                        C 226 156, 222 165, 226 182
+                        C 228 190, 230 200, 232 215
+                        C 233 222, 234 232, 234 240
+                        C 234 245, 232 250, 229 252
+                        C 226 254, 224 250, 224 244
+                        C 224 248, 222 253, 219 254
+                        C 216 255, 214 250, 214 245
+                        C 214 249, 212 253, 209 253
+                        C 206 253, 205 248, 205 242
+                        C 205 235, 202 230, 200 220
+                        C 198 210, 198 195, 196 175
+                        C 195 162, 195 150, 198 135
+                        C 190 142, 184 155, 180 170
+                        C 176 185, 178 198, 180 215
+                        C 183 235, 188 255, 190 278
+                        C 192 300, 190 325, 186 350
+                        C 183 370, 186 390, 188 410
+                        C 190 430, 188 455, 186 470
+                        C 185 478, 180 480, 172 480
+                        C 165 480, 164 472, 164 458
+                        C 164 435, 166 410, 168 385
+                        C 170 355, 168 320, 165 295
+                        C 162 270, 158 250, 153 235
+                        C 150 228, 150 228, 147 235
+                        C 142 250, 138 270, 135 295
+                        C 132 320, 130 355, 132 385
+                        C 134 410, 136 435, 136 458
+                        C 136 472, 135 480, 128 480
+                        C 120 480, 115 478, 114 470
+                        C 112 455, 110 430, 112 410
+                        C 114 390, 117 370, 114 350
+                        C 110 325, 108 300, 110 278
+                        C 112 255, 117 235, 120 215
+                        C 122 198, 124 185, 120 170
+                        C 116 155, 110 142, 102 135
+                        C 105 150, 105 162, 104 175
+                        C 102 195, 102 210, 100 220
+                        C 98 230, 95 235, 95 242
+                        C 95 248, 94 253, 91 253
+                        C 88 253, 86 249, 86 245
+                        C 86 250, 84 255, 81 254
+                        C 78 253, 76 248, 76 244
+                        C 76 250, 74 254, 71 252
+                        C 68 250, 66 245, 66 240
+                        C 66 232, 67 222, 68 215
+                        C 70 200, 72 190, 74 182
+                        C 78 165, 74 156, 72 142
+                        C 70 128, 72 114, 78 105
+                        C 85 95, 95 90, 108 84
+                        C 125 76, 135 72, 138 66
+                        C 136 62, 132 54, 132 42
+                        C 132 28, 140 20, 150 20
+                        Z"/>
+                    <!-- Ligne centrale subtile et épurée (Axe du Qi / Colonne) -->
+                    <line x1="150" y1="85" x2="150" y2="215" stroke="rgba(255,255,255,0.15)" stroke-dasharray="4 4"/>
                 </g>
             </svg>
         </div>
 
+        <!-- AURA FLOATING ITEMS (RÉGIE DU JS) -->
         <div id="aura-items-container"></div>
         
+        <!-- NAVIGATION POUPEE RUSSE -->
         <div class="nav-section">
-            <button class="nav-btn" onclick="prevLayer()"> < </button>
-            <div class="layer-title" id="layer-label"></div>
-            <button class="nav-btn" onclick="nextLayer()"> > </button>
+            <div class="layer-title" id="layer-label">Couche 0 // Sol Identitaire (Big Five)</div>
+            <div class="arrows-box">
+                <button class="nav-btn" onclick="rotateLayer('prev')"> &lt; </button>
+                <button class="nav-btn" onclick="rotateLayer('next')"> &gt; </button>
+            </div>
         </div>
     </section>
 
+    <!-- 3. BLOCS ACTIFS -->
     <section class="active-blocks-section">
-        <div class="block-container">
-            <div class="block-type">Core Block (Fondation Fixe)</div>
+        <div style="margin-bottom: 40px;">
+            <div class="block-type">Core Block (Fondation Fixe à Vie)</div>
             <div class="block-content">“Je suis Souverain de mon énergie, mon discernement est juste et tranchant.”</div>
         </div>
-        <div class="block-container" style="margin-top: 30px;">
+        <div>
             <div class="block-type" id="building-label">Building Block</div>
             <div class="block-content" id="building-phrase">Chargement du cycle...</div>
             <div class="cycle-info" id="cycle-timer"></div>
         </div>
     </section>
 
-    <section style="margin-bottom: 50px;">
+    <!-- 4. I AM / I WILL -->
+    <section style="margin-bottom: 60px;">
+        <div class="section-title">Segmentation des Objectifs // I AM & I WILL</div>
         <div class="goal-row">
             <div class="goal-name">01. Abondance</div>
             <div class="iam-text">I am intelligent. I am consistent. I am focused.</div>
@@ -185,125 +345,203 @@
         </div>
     </section>
 
+    <!-- 5. TABLEAU ROADMAP -->
     <section>
+        <div class="section-title">Plan de Reprogrammation // Roadmap 120 Jours</div>
         <table>
-            <thead><tr><th>Timeline</th><th>Building Block (Sprint 30j)</th><th>Compétences Visées</th></tr></thead>
+            <thead>
+                <tr>
+                    <th>Timeline</th>
+                    <th>Building Block (Sprint 30j)</th>
+                    <th>Traits & Compétences Visés</th>
+                </tr>
+            </thead>
             <tbody>
-                <tr><td class="td-timeline">Jour 1</td><td class="td-block">Aucun (Mise en place infrastructure)</td><td>Configuration Alpha/Thêta, ancrage du Noyau Profond.</td></tr>
-                <tr><td class="td-timeline">Jours 2 à 30 (C1)</td><td class="td-block">“Chaque action valide mon niveau d'exigence.”</td><td>Rigueur, Constance, Pragmatique, Focalisation.</td></tr>
-                <tr><td class="td-timeline">Jours 31 à 60 (C2)</td><td class="td-block">“Pourquoi mes décisions me mènent-elles toujours à la prospérité ?”</td><td>Stratégie, Rapidité, Perception (Order Flow), Prospérité.</td></tr>
-                <tr><td class="td-timeline">Jours 61 à 90 (C3)</td><td class="td-block">“J'exécute chaque plan jusqu'à son accomplissement total.”</td><td>Complétion (Anti-impatience), L'Imperméable, Résilience.</td></tr>
-                <tr><td class="td-timeline">Jours 91 à 120 (C4)</td><td class="td-block">“Mon impact est immédiat, mon adaptation est absolue.”</td><td>Présence (Magnétisme), Adaptation chirurgicale, Éloquence.</td></tr>
+                <tr>
+                    <td class="td-timeline">Jour 1</td>
+                    <td class="td-block">Aucun (Mise en place infrastructure)</td>
+                    <td>Configuration Alpha/Thêta, ancrage du Noyau Profond.</td>
+                </tr>
+                <tr>
+                    <td class="td-timeline">Jours 2 à 30 (C1)</td>
+                    <td class="td-block">“Chaque action valide mon niveau d'exigence.”</td>
+                    <td>Rigueur, Constance, Pragmatique, Focalisation.</td>
+                </tr>
+                <tr>
+                    <td class="td-timeline">Jours 31 à 60 (C2)</td>
+                    <td class="td-block">“Pourquoi mes décisions me mènent-elles toujours à la prospérité ?”</td>
+                    <td>Stratégie, Rapidité, Perception (Order Flow), Prospérité.</td>
+                </tr>
+                <tr>
+                    <td class="td-timeline">Jours 61 à 90 (C3)</td>
+                    <td class="td-block">“J'exécute chaque plan jusqu'à son accomplissement total.”</td>
+                    <td>Complétion (Anti-impatience), L'Imperméable, Résilience.</td>
+                </tr>
+                <tr>
+                    <td class="td-timeline">Jours 91 à 120 (C4)</td>
+                    <td class="td-block">“Mon impact est immédiat, mon adaptation est absolue.”</td>
+                    <td>Présence (Magnétisme), Adaptation chirurgicale, Éloquence.</td>
+                </tr>
             </tbody>
         </table>
     </section>
 
-    <section style="border-top: 1px solid var(--border-line); padding-top: 30px;">
+    <!-- 6. SOP MINIMALISTE -->
+    <section style="border-top: 1px solid var(--border-line); padding-top: 40px;">
+        <div class="section-title">Standard Operating Procedure // Protocoles d'Urgence</div>
         <div class="sop-grid">
             <div class="sop-item">
                 <div class="sop-title">Mantra Anti-Doute</div>
-                <div class="sop-content">“Je sais que rien n'est parfait. Ma décision d'avancer est irrévocable.”</div>
+                <div class="sop-content">
+                    À prononcer à voix haute dès qu'une envie de perfectionnisme ou de modification survient en journée :
+                    <div style="margin-top: 8px; color: var(--text-main); font-weight: 600;">
+                        “Je sais que rien n'est parfait. Ma décision d'avancer est irrévocable.”
+                    </div>
+                </div>
             </div>
             <div class="sop-item">
                 <div class="sop-title">Homéostasie (Jours 5-15)</div>
-                <div class="sop-content">Règle des 80% (Micro-doses) : Réduis l'effort pour passer sous le radar.</div>
+                <div class="sop-content">
+                    Fenêtre critique où le cerveau tente de te ramener en zone de confort.
+                    <div style="margin-top: 8px;">
+                        <strong>Règle des 80% :</strong> Réduis la charge initiale pour passer sous le radar du thermostat et accumuler des victoires.
+                    </div>
+                </div>
             </div>
             <div class="sop-item">
                 <div class="sop-title">Protocole Zéro Dopamine</div>
-                <div class="sop-content">Minimum vital non négociable (5m lecture OF, 10 pompes OU Posture Arbre).</div>
+                <div class="sop-content">
+                    En cas de brouillard mental total, exécution non négociable du minimum vital :
+                    <div style="margin-top: 8px;">
+                        <strong>Trading :</strong> 5m lecture order flow SANS trader.<br>
+                        <strong>Physique/Qi :</strong> 10 pompes OU 3m Posture de l'arbre.
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
+    <!-- SCRIPT JS // NAVIGATION POUPEE RUSSE & BUILDING BLOCK AUTOMATIQUE -->
     <script>
-        // --- POUPÉES RUSSES (LAYERS DATA) ---
+        // --- DONNÉES DES COUCHES DE LA POUPÉE RUSSE ---
         const layersData = [
-            { id: 0, label: "SOL IDENTITAIRE (STOP-LOSS)", statements: ["HEALTHY", "WEALTHY", "CALM", "INTELLIGENT", "CAPABLE"] },
-            { id: 1, label: "LE NOYAU CENTRAL (IDENTITY)", statements: ["SOUVERAIN ÉNERGÉTIQUE", "DISCERNEMENT TRANCHANT", "PRAGMATISME BRUT", "ACTION IMPARFAITE DOMINE", "COMPLÉTITUDE IRREVOCABLE"] },
-            { id: 2, label: "POUPÉE RUSSES: PERCEPTION EXTERNE", statements: ["IMPACT IMMÉDIAT", "ADAPTATION ABSOLUE", "PRÉCISION CHIRURGICALE", "ÉLOQUENCE MAGNETIQUE", "CHAMPION / MAÎTRE"] }
+            { 
+                label: "Couche 0 // Sol Identitaire (Big Five)", 
+                items: ["I AM HEALTHY", "I AM WEALTHY", "I AM CALM", "I AM INTELLIGENT", "I AM CAPABLE"] 
+            },
+            { 
+                label: "Couche 1 // Le Noyau Profond (Identité)", 
+                items: ["SOUVERAIN ÉNERGÉTIQUE", "DISCERNEMENT TRANCHANT", "CALME ABSOLU", "CALCULATEUR PRAGMATIQUE", "DISCIPLINE D'EXÉCUTION"] 
+            },
+            { 
+                label: "Couche 2 // L'Algorithme (Compétences)", 
+                items: ["MAÎTRISE ORDER FLOW", "FOCALISATION LASER", "CANALISATION DU QI", "PUISSANCE DU RING", "CONSTANCE ABSOLUE"] 
+            },
+            { 
+                label: "Couche 3 // Comment On Te Perçoit (Aura)", 
+                items: ["PRÉSENCE MAGNÉTIQUE", "ADAPTABILITÉ ABSOLUE", "PRÉCISION CHIRURGICALE", "ÉLOQUENCE IMPÉRATIVE", "CHARISME IMPÉNÉTRABLE"] 
+            }
         ];
 
-        let currentLayerIndex = 0;
+        let currentLayer = 0;
+        let isAnimating = false;
         const container = document.getElementById('aura-items-container');
         const labelEl = document.getElementById('layer-label');
 
-        // Cartographie des positions absolues autour de l'avatar (L/R/T/B)
+        // Coordonnées de disposition autour de l'avatar (Aura flottante)
         const positions = [
-            { top: '10%', left: '10%' },    // Pos 1: Haut Gauche
-            { top: '50%', left: '10%' },    // Pos 2: Milieu Gauche
-            { top: '10%', right: '10%' },   // Pos 3: Haut Droite
-            { top: '50%', right: '10%' },   // Pos 4: Milieu Droite
-            { top: '2%', left: '50%', transform: 'translateX(-50%)' } // Pos 5: Haut Centre (Tête)
+            { top: '15%', left: '3%' },     // Haut Gauche
+            { top: '55%', left: '1%' },     // Milieu Gauche
+            { top: '15%', right: '3%' },    // Haut Droite
+            { top: '55%', right: '1%' },    // Milieu Droite
+            { top: '2%', left: '50%', transform: 'translateX(-50%)' } // Sommet (Tête)
         ];
 
-        function renderLayer(index, direction) {
-            // Appliquer l'animation de sweep out aux items existants
+        function renderLayer(index, direction = 'next') {
             const currentItems = container.querySelectorAll('.aura-item');
-            currentItems.forEach(item => {
-                item.classList.add(direction === 'next' ? 'sweep-left-out' : 'sweep-right-out');
-            });
+            
+            if (currentItems.length > 0) {
+                isAnimating = true;
+                const outClass = direction === 'next' ? 'sweep-left-out' : 'sweep-right-out';
+                currentItems.forEach(item => item.classList.add(outClass));
+                
+                setTimeout(() => {
+                    buildNewItems(index, direction);
+                }, 350);
+            } else {
+                buildNewItems(index, direction);
+            }
+        }
 
-            // Attendre la fin de l'animation de sortie
-            setTimeout(() => {
-                container.innerHTML = '';
-                const data = layersData[index];
-                labelEl.innerText = data.label;
+        function buildNewItems(index, direction) {
+            container.innerHTML = '';
+            const data = layersData[index];
+            labelEl.innerText = data.label;
 
-                data.statements.forEach((statement, i) => {
-                    const itemEl = document.createElement('div');
-                    itemEl.className = `aura-item pos-${i + 1} sweep-in-pre`;
-                    itemEl.innerText = statement;
-                    
-                    // Appliquer la position cartographiée
-                    const pos = positions[i];
-                    for (let key in pos) { itemEl.style[key] = pos[key]; }
-                    
-                    container.appendChild(itemEl);
+            const inPreClass = direction === 'next' ? 'sweep-in-pre-right' : 'sweep-in-pre-left';
 
-                    // Forcer l'animation d'entrée
+            data.items.forEach((text, i) => {
+                const itemEl = document.createElement('div');
+                itemEl.className = `aura-item pos-${i + 1} ${inPreClass}`;
+                itemEl.innerText = text;
+                
+                const pos = positions[i];
+                for (let key in pos) { itemEl.style[key] = pos[key]; }
+                
+                container.appendChild(itemEl);
+
+                requestAnimationFrame(() => {
                     requestAnimationFrame(() => {
                         itemEl.classList.add('sweep-in-active');
                     });
                 });
-            }, 500); // Durée du sweep out
+            });
+
+            setTimeout(() => { isAnimating = false; }, 400);
         }
 
-        function nextLayer() {
-            currentLayerIndex = (currentLayerIndex + 1) % layersData.length;
-            renderLayer(currentLayerIndex, 'next');
-        }
-
-        function prevLayer() {
-            currentLayerIndex = (currentLayerIndex - 1 + layersData.length) % layersData.length;
-            renderLayer(currentLayerIndex, 'prev');
+        function rotateLayer(dir) {
+            if (isAnimating) return;
+            if (dir === 'next') {
+                currentLayer = (currentLayer + 1) % layersData.length;
+            } else {
+                currentLayer = (currentLayer - 1 + layersData.length) % layersData.length;
+            }
+            renderLayer(currentLayer, dir);
         }
 
         // --- ACTUALISATION AUTOMATIQUE DU BUILDING BLOCK ---
         function updateBuildingBlock() {
             let startDateStr = localStorage.getItem('sovereign_start_date');
-            if (!startDateStr) { startDateStr = '2026-07-18'; localStorage.setItem('sovereign_start_date', startDateStr); }
+            if (!startDateStr) { 
+                startDateStr = '2026-07-18'; 
+                localStorage.setItem('sovereign_start_date', startDateStr); 
+            }
             const startDate = new Date(startDateStr);
             const now = new Date();
             const diffTime = now - startDate;
             let daysElapsed = Math.floor(diffTime / (1000 * 60 * 60 * 24)) + 1;
             if (daysElapsed < 1) daysElapsed = 1;
+
             const phraseEl = document.getElementById('building-phrase');
             const timerEl = document.getElementById('cycle-timer');
             const labelBBEl = document.getElementById('building-label');
+
             let currentCycle = 1;
             let phrase = "";
             if (daysElapsed <= 30) { currentCycle = 1; phrase = "“Chaque action valide mon niveau d'exigence.”"; }
             else if (daysElapsed <= 60) { currentCycle = 2; phrase = "“Pourquoi mes décisions me mènent-elles toujours à la prospérité ?”"; }
             else if (daysElapsed <= 90) { currentCycle = 3; phrase = "“J'exécute chaque plan jusqu'à son accomplissement total.”"; }
             else { currentCycle = 4; phrase = "“Mon impact est immédiat, mon adaptation est absolue.”"; }
-            labelBBEl.innerText = `Building Block Cycle 0${currentCycle}`;
+
+            labelBBEl.innerText = `Building Block // Cycle 0${currentCycle}`;
             phraseEl.innerText = phrase;
             timerEl.innerText = `[ JOUR ${daysElapsed} / 120 // ROTATION AUTOMATIQUE ]`;
         }
 
         // --- INITIALISATION ---
-        renderLayer(0, 'next'); // Chargement initial (Poupée 0: Sol)
-        updateBuildingBlock(); // Chargement du BB
+        renderLayer(0, 'next');
+        updateBuildingBlock();
     </script>
 </body>
 </html>
