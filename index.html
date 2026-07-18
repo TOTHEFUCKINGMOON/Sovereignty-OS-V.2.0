@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SOVEREIGN OS // REALIST HUMAN HUD</title>
+    <title>SOVEREIGN OS // VITRUVIAN HUD</title>
     <!-- Police Souveraine : Cinzel -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -51,7 +51,7 @@
             color: var(--text-main); 
         }
 
-        /* --- 2. AVATAR HUMAIN RÉALISTE & AURA RUSSES --- */
+        /* --- 2. AVATAR HOMME DE VITRUVE & AURA RUSSES --- */
         .avatar-section {
             display: flex;
             flex-direction: column;
@@ -59,11 +59,11 @@
             justify-content: center;
             position: relative;
             margin-bottom: 50px;
-            min-height: 580px;
+            min-height: 600px;
         }
 
         .avatar-container { 
-            width: 340px; 
+            width: 360px; 
             height: 500px; 
             display: flex; 
             justify-content: center; 
@@ -75,35 +75,40 @@
         .avatar-svg { 
             width: 100%; 
             height: 100%; 
-            filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.3)); 
+            filter: drop-shadow(0 0 10px rgba(59, 130, 246, 0.25)); 
         }
 
         /* AURA ITEMS (FLOTTEMENT DOUX) */
         .aura-item {
             position: absolute;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             font-weight: 600;
-            letter-spacing: 2px;
+            letter-spacing: 1.5px;
             color: var(--text-main);
             transition: opacity 0.4s ease, transform 0.4s ease;
             opacity: 1;
             transform: translateX(0);
             z-index: 1;
             white-space: nowrap;
-            text-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+            text-shadow: 0 0 12px rgba(0, 0, 0, 0.9);
+            text-transform: uppercase;
         }
 
         @keyframes float_aura {
             0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-6px); }
+            50% { transform: translateY(-5px); }
         }
 
         .aura-item { animation: float_aura 5s ease-in-out infinite; }
         .pos-1 { animation-delay: 0.2s; }
-        .pos-2 { animation-delay: 1.4s; }
-        .pos-3 { animation-delay: 0.7s; }
-        .pos-4 { animation-delay: 1.9s; }
-        .pos-5 { animation-delay: 1.0s; }
+        .pos-2 { animation-delay: 1.1s; }
+        .pos-3 { animation-delay: 0.6s; }
+        .pos-4 { animation-delay: 1.7s; }
+        .pos-5 { animation-delay: 0.9s; }
+        .pos-6 { animation-delay: 1.4s; }
+        .pos-7 { animation-delay: 0.4s; }
+        .pos-8 { animation-delay: 1.8s; }
+        .pos-9 { animation-delay: 0.8s; }
 
         /* EFFETS DE SWIPE (DISPARITION / APPARITION) */
         .sweep-left-out { opacity: 0 !important; transform: translateX(-40px) !important; }
@@ -118,13 +123,13 @@
             flex-direction: column;
             align-items: center; 
             justify-content: center; 
-            margin-top: 10px; 
+            margin-top: 15px; 
             z-index: 10;
         }
         .layer-title { 
-            font-size: 0.85rem; 
+            font-size: 0.95rem; 
             text-transform: uppercase; 
-            letter-spacing: 4px; 
+            letter-spacing: 3px; 
             color: var(--blue-accent); 
             margin-bottom: 8px;
             font-weight: 600;
@@ -132,7 +137,7 @@
         .arrows-box {
             display: flex;
             align-items: center;
-            gap: 30px;
+            gap: 35px;
         }
         .nav-btn { 
             background: none; 
@@ -201,10 +206,10 @@
         .sop-content { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
         .sop-content strong { color: var(--text-main); font-weight: 600; }
 
-        @media (max-width: 800px) {
+        @media (max-width: 850px) {
             .goal-row { grid-template-columns: 1fr; gap: 8px; }
             .sop-grid { grid-template-columns: 1fr; gap: 25px; }
-            .aura-item { font-size: 0.8rem; }
+            .aura-item { font-size: 0.75rem; }
         }
     </style>
 </head>
@@ -212,79 +217,49 @@
 
     <!-- 1. LE PLAFOND -->
     <header class="ceiling-section">
-        <div class="ceiling-label">[ Le Plafond // Abondance & Mérite ]</div>
-        <div class="ceiling-phrase">“Why I deserve to reach all my goals.”</div>
+        <div class="ceiling-phrase">Why I deserve to reach all my goals?</div>
     </header>
 
-    <!-- 2. AVATAR HUMAIN RÉALISTE & AURA RUSSES -->
+    <!-- 2. AVATAR HOMME DE VITRUVE & AURA RUSSES -->
     <section class="avatar-section">
         <div class="avatar-container">
-            <!-- Tracé SVG continu et anatomique d'une silhouette athlétique masculine réaliste -->
-            <svg class="avatar-svg" viewBox="0 0 300 500" xmlns="http://www.w3.org/2000/svg">
-                <g stroke="#ffffff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                    <!-- Contour complet de l'homme musclé : tête, trapèzes, épaules, bras, doigts, torse, cuisses, mollets -->
-                    <path d="
-                        M 150 20
-                        C 160 20, 168 28, 168 42
-                        C 168 54, 164 62, 162 66
-                        C 165 72, 175 76, 192 84
-                        C 205 90, 215 95, 222 105
-                        C 228 114, 230 128, 228 142
-                        C 226 156, 222 165, 226 182
-                        C 228 190, 230 200, 232 215
-                        C 233 222, 234 232, 234 240
-                        C 234 245, 232 250, 229 252
-                        C 226 254, 224 250, 224 244
-                        C 224 248, 222 253, 219 254
-                        C 216 255, 214 250, 214 245
-                        C 214 249, 212 253, 209 253
-                        C 206 253, 205 248, 205 242
-                        C 205 235, 202 230, 200 220
-                        C 198 210, 198 195, 196 175
-                        C 195 162, 195 150, 198 135
-                        C 190 142, 184 155, 180 170
-                        C 176 185, 178 198, 180 215
-                        C 183 235, 188 255, 190 278
-                        C 192 300, 190 325, 186 350
-                        C 183 370, 186 390, 188 410
-                        C 190 430, 188 455, 186 470
-                        C 185 478, 180 480, 172 480
-                        C 165 480, 164 472, 164 458
-                        C 164 435, 166 410, 168 385
-                        C 170 355, 168 320, 165 295
-                        C 162 270, 158 250, 153 235
-                        C 150 228, 150 228, 147 235
-                        C 142 250, 138 270, 135 295
-                        C 132 320, 130 355, 132 385
-                        C 134 410, 136 435, 136 458
-                        C 136 472, 135 480, 128 480
-                        C 120 480, 115 478, 114 470
-                        C 112 455, 110 430, 112 410
-                        C 114 390, 117 370, 114 350
-                        C 110 325, 108 300, 110 278
-                        C 112 255, 117 235, 120 215
-                        C 122 198, 124 185, 120 170
-                        C 116 155, 110 142, 102 135
-                        C 105 150, 105 162, 104 175
-                        C 102 195, 102 210, 100 220
-                        C 98 230, 95 235, 95 242
-                        C 95 248, 94 253, 91 253
-                        C 88 253, 86 249, 86 245
-                        C 86 250, 84 255, 81 254
-                        C 78 253, 76 248, 76 244
-                        C 76 250, 74 254, 71 252
-                        C 68 250, 66 245, 66 240
-                        C 66 232, 67 222, 68 215
-                        C 70 200, 72 190, 74 182
-                        C 78 165, 74 156, 72 142
-                        C 70 128, 72 114, 78 105
-                        C 85 95, 95 90, 108 84
-                        C 125 76, 135 72, 138 66
-                        C 136 62, 132 54, 132 42
-                        C 132 28, 140 20, 150 20
-                        Z"/>
-                    <!-- Ligne centrale subtile et épurée (Axe du Qi / Colonne) -->
-                    <line x1="150" y1="85" x2="150" y2="215" stroke="rgba(255,255,255,0.15)" stroke-dasharray="4 4"/>
+            <!-- Tracé SVG classique de l'Homme de Vitruve (Cercle, Carré & Silhouette à 4 bras et 4 jambes) -->
+            <svg class="avatar-svg" viewBox="0 0 400 440" xmlns="http://www.w3.org/2000/svg">
+                <g stroke="#ffffff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <!-- Cercle géométrique (Centre au nombril) -->
+                    <circle cx="200" cy="235" r="155" stroke="rgba(59, 130, 246, 0.35)" stroke-width="1.2" stroke-dasharray="5 5" />
+                    <!-- Carré géométrique (Centre aux hanches) -->
+                    <rect x="45" y="65" width="310" height="325" stroke="rgba(59, 130, 246, 0.35)" stroke-width="1.2" stroke-dasharray="5 5" />
+                    
+                    <!-- Ligne centrale d'alignement (Qi) -->
+                    <line x1="200" y1="50" x2="200" y2="400" stroke="rgba(255,255,255,0.15)" stroke-dasharray="4 4" />
+
+                    <!-- Tête et Trapèzes -->
+                    <path d="M 200 65 C 212 65, 220 75, 220 88 C 220 100, 212 108, 200 108 C 188 108, 180 100, 180 88 C 180 75, 188 65, 200 65 Z" />
+                    <path d="M 188 106 C 180 112, 170 118, 155 125 M 212 106 C 220 112, 230 118, 245 125" />
+
+                    <!-- Torse, Pectoraux & Abdominaux -->
+                    <path d="M 155 125 L 165 195 C 175 205, 185 210, 200 210 C 215 210, 225 205, 235 195 L 245 125" />
+                    <path d="M 175 145 C 190 155, 210 155, 225 145 M 180 170 L 220 170 M 185 190 L 215 190" stroke="rgba(255,255,255,0.4)" stroke-width="1.2" />
+
+                    <!-- Hanche & Bassin -->
+                    <path d="M 165 195 L 160 240 L 240 240 L 235 195" />
+
+                    <!-- BRAS HORIZONTAUX (Touchant le carré) -->
+                    <path d="M 155 125 L 95 125 L 45 125 M 245 125 L 305 125 L 355 125" />
+                    <path d="M 45 122 C 42 125, 42 125, 45 128 M 355 122 C 358 125, 358 125, 355 128" />
+
+                    <!-- BRAS LEVÉS (Touchant le cercle en haut) -->
+                    <path d="M 158 125 L 115 95 L 75 80 M 242 125 L 285 95 L 325 80" />
+                    <path d="M 75 77 C 72 80, 72 80, 75 83 M 325 77 C 328 80, 328 80, 325 83" />
+
+                    <!-- JAMBES DROITES (Touchant le bas du carré au centre) -->
+                    <path d="M 175 240 L 180 315 L 182 390 M 225 240 L 220 315 L 218 390" />
+                    <path d="M 176 390 L 190 390 M 224 390 L 210 390" />
+
+                    <!-- JAMBES ÉCARTÉES (Touchant le cercle en bas) -->
+                    <path d="M 162 240 L 135 310 L 105 373 M 238 240 L 265 310 L 295 373" />
+                    <path d="M 100 370 L 112 376 M 300 370 L 288 376" />
                 </g>
             </svg>
         </div>
@@ -294,13 +269,16 @@
         
         <!-- NAVIGATION POUPEE RUSSE -->
         <div class="nav-section">
-            <div class="layer-title" id="layer-label">Couche 0 // Sol Identitaire (Big Five)</div>
+            <div class="layer-title" id="layer-label">Section 1 // Le Big Five</div>
             <div class="arrows-box">
                 <button class="nav-btn" onclick="rotateLayer('prev')"> &lt; </button>
                 <button class="nav-btn" onclick="rotateLayer('next')"> &gt; </button>
             </div>
         </div>
     </section>
+        
+        <!-- The floor -->
+        <div class="ceiling-label">[ Le Sol // Minimal Standards -  I AM HEALTHY - I AM WEALTHY - I AM INTELLIGENT - I AM CALM - I AM CAPABLE ]</div>
 
     <!-- 3. BLOCS ACTIFS -->
     <section class="active-blocks-section">
@@ -421,25 +399,59 @@
         </div>
     </section>
 
-    <!-- SCRIPT JS // NAVIGATION POUPEE RUSSE & BUILDING BLOCK AUTOMATIQUE -->
+    <!-- SCRIPT JS // NAVIGATION POUPEE RUSSE DYNAMIQUE & BUILDING BLOCK AUTOMATIQUE -->
     <script>
-        // --- DONNÉES DES COUCHES DE LA POUPÉE RUSSE ---
+        // --- DONNÉES EXACTES DES 4 COUCHES DE LA POUPÉE RUSSE ---
         const layersData = [
             { 
-                label: "Couche 0 // Sol Identitaire (Big Five)", 
-                items: ["I AM HEALTHY", "I AM WEALTHY", "I AM CALM", "I AM INTELLIGENT", "I AM CAPABLE"] 
+                label: "Section 1 // Le Big Five", 
+                items: [
+                    "I AM HEALTHY", 
+                    "I AM WEALTHY", 
+                    "I AM CALM", 
+                    "I AM INTELLIGENT", 
+                    "I AM CAPABLE"
+                ] 
             },
             { 
-                label: "Couche 1 // Le Noyau Profond (Identité)", 
-                items: ["SOUVERAIN ÉNERGÉTIQUE", "DISCERNEMENT TRANCHANT", "CALME ABSOLU", "CALCULATEUR PRAGMATIQUE", "DISCIPLINE D'EXÉCUTION"] 
+                label: "Section 2 // Mon Noyau Profond (L'image de soi)", 
+                items: [
+                    "Confiance en soi", 
+                    "Stabilité émotionnelle", 
+                    "Calme (l'état de flow)", 
+                    "Puissance", 
+                    "Intuition", 
+                    "Focalisation", 
+                    "Triomphe"
+                ] 
             },
             { 
-                label: "Couche 2 // L'Algorithme (Compétences)", 
-                items: ["MAÎTRISE ORDER FLOW", "FOCALISATION LASER", "CANALISATION DU QI", "PUISSANCE DU RING", "CONSTANCE ABSOLUE"] 
+                label: "Section 3 // Croyances (L'algorithme)", 
+                items: [
+                    "Maîtrise de l'énergie", 
+                    "Prévoyance (le calcul et l'anticipation)", 
+                    "Imperméabilité", 
+                    "Indéfectibilité", 
+                    "Constance", 
+                    "Concentration", 
+                    "Intelligence émotionnelle", 
+                    "Intelligence analytique", 
+                    "Complétion"
+                ] 
             },
             { 
-                label: "Couche 3 // Comment On Te Perçoit (Aura)", 
-                items: ["PRÉSENCE MAGNÉTIQUE", "ADAPTABILITÉ ABSOLUE", "PRÉCISION CHIRURGICALE", "ÉLOQUENCE IMPÉRATIVE", "CHARISME IMPÉNÉTRABLE"] 
+                label: "Section 4 // L'extérieur (Comment on te perçoit)", 
+                items: [
+                    "Pouvoir", 
+                    "Discernement", 
+                    "Précision", 
+                    "Adaptabilité", 
+                    "Créativité", 
+                    "Éloquence", 
+                    "Influence", 
+                    "Perception", 
+                    "Justesse"
+                ] 
             }
         ];
 
@@ -448,14 +460,27 @@
         const container = document.getElementById('aura-items-container');
         const labelEl = document.getElementById('layer-label');
 
-        // Coordonnées de disposition autour de l'avatar (Aura flottante)
-        const positions = [
-            { top: '15%', left: '3%' },     // Haut Gauche
-            { top: '55%', left: '1%' },     // Milieu Gauche
-            { top: '15%', right: '3%' },    // Haut Droite
-            { top: '55%', right: '1%' },    // Milieu Droite
-            { top: '2%', left: '50%', transform: 'translateX(-50%)' } // Sommet (Tête)
-        ];
+        // Algorithme de positionnement adaptatif selon le nombre d'éléments
+        function getPosition(index, total) {
+            if (index === 0) {
+                return { top: '0%', left: '50%', transform: 'translateX(-50%)', textAlign: 'center' };
+            }
+            const isLeft = (index % 2 !== 0);
+            const pairIndex = Math.floor((index - 1) / 2);
+            const totalPairs = Math.floor(total / 2);
+            
+            // Étalement vertical progressif entre 14% et 82%
+            const minTop = 14;
+            const maxTop = 82;
+            const step = totalPairs > 1 ? (maxTop - minTop) / (totalPairs - 1) : 34;
+            const topPercent = minTop + (pairIndex * step);
+            
+            if (isLeft) {
+                return { top: `${topPercent}%`, left: '1%', textAlign: 'left' };
+            } else {
+                return { top: `${topPercent}%`, right: '1%', textAlign: 'right' };
+            }
+        }
 
         function renderLayer(index, direction = 'next') {
             const currentItems = container.querySelectorAll('.aura-item');
@@ -485,7 +510,7 @@
                 itemEl.className = `aura-item pos-${i + 1} ${inPreClass}`;
                 itemEl.innerText = text;
                 
-                const pos = positions[i];
+                const pos = getPosition(i, data.items.length);
                 for (let key in pos) { itemEl.style[key] = pos[key]; }
                 
                 container.appendChild(itemEl);
