@@ -3,562 +3,307 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SOVEREIGN OS // MINIMALIST HUD</title>
+    <title>SOVEREIGN OS // MINIMALIST-REAL HUD</title>
     <style>
         :root {
             --bg: #000000;
             --text-main: #ffffff;
             --text-muted: #94a3b8;
             --blue-accent: #3b82f6;
-            --blue-dark: #1e3a8a;
             --border-line: rgba(59, 130, 246, 0.25);
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            user-select: none;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
 
         body {
             background-color: var(--bg);
             color: var(--text-main);
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             line-height: 1.5;
-            padding: 40px 20px;
+            padding: 20px 10px;
             max-width: 1100px;
             margin: 0 auto;
         }
 
-        /* --- 1. LE PLAFOND (CEILING) --- */
-        .ceiling-section {
-            text-align: center;
-            padding-bottom: 40px;
-            border-bottom: 1px solid var(--border-line);
-            margin-bottom: 50px;
-        }
+        /* --- 1. LE PLAFOND --- */
+        .ceiling-section { text-align: center; padding-bottom: 20px; border-bottom: 1px solid var(--border-line); margin-bottom: 30px; }
+        .ceiling-phrase { font-size: 2.2rem; font-weight: 300; letter-spacing: 1px; color: var(--text-main); }
 
-        .ceiling-label {
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 4px;
-            color: var(--blue-accent);
-            margin-bottom: 10px;
-        }
-
-        .ceiling-phrase {
-            font-size: 2.2rem;
-            font-weight: 300;
-            letter-spacing: 1px;
-            color: var(--text-main);
-        }
-
-        /* --- 2. AVATAR & LE SOL (FLOOR / BIG FIVE) --- */
-        .avatar-floor-section {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 60px;
-            padding: 0 20px;
-        }
-
-        .floor-col {
+        /* --- 2. AVATAR RÉALISTE & AURA RUSSES (NAVIGATION) --- */
+        .avatar-section {
             display: flex;
             flex-direction: column;
-            gap: 25px;
-            width: 250px;
-        }
-
-        .floor-col.right {
-            text-align: right;
-        }
-
-        .floor-item {
-            font-size: 1.1rem;
-            font-weight: 400;
-            letter-spacing: 2px;
-            color: var(--text-main);
-            transition: color 0.3s ease;
-        }
-
-        .floor-item:hover {
-            color: var(--blue-accent);
-        }
-
-        .floor-label {
-            font-size: 0.7rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            color: var(--blue-accent);
-            margin-bottom: 4px;
-        }
-
-        /* Avatar Vitruve Relax SVG */
-        .avatar-container {
-            width: 280px;
-            height: 420px;
-            display: flex;
+            align-items: center;
             justify-content: center;
-            align-items: center;
-        }
-
-        .avatar-svg {
-            width: 100%;
-            height: 100%;
-        }
-
-        /* --- 3. BLOCS ACTIFS (CORE & AUTO BUILDING) --- */
-        .active-blocks-section {
-            text-align: center;
-            margin-bottom: 70px;
-            padding: 40px 0;
-            border-top: 1px solid var(--border-line);
-            border-bottom: 1px solid var(--border-line);
-        }
-
-        .block-container {
-            margin-bottom: 35px;
-        }
-
-        .block-container:last-child {
-            margin-bottom: 0;
-        }
-
-        .block-type {
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            color: var(--blue-accent);
-            margin-bottom: 8px;
-        }
-
-        .block-content {
-            font-size: 1.5rem;
-            font-weight: 400;
-            color: var(--text-main);
-            letter-spacing: 0.5px;
-        }
-
-        .cycle-info {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            margin-top: 6px;
-        }
-
-        .reset-date-btn {
-            background: none;
-            border: none;
-            color: var(--blue-accent);
-            font-size: 0.7rem;
-            text-decoration: underline;
-            cursor: pointer;
-            margin-top: 4px;
-            opacity: 0.6;
-        }
-        .reset-date-btn:hover { opacity: 1; }
-
-        /* --- 4. STRUCTURE I AM / I WILL --- */
-        .section-title {
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 4px;
-            color: var(--blue-accent);
-            margin-bottom: 30px;
-            text-align: center;
-        }
-
-        .iam-iwill-grid {
-            display: grid;
-            grid-template-columns: repeat(1, 1fr);
-            gap: 20px;
-            margin-bottom: 70px;
-        }
-
-        .goal-row {
-            display: grid;
-            grid-template-columns: 180px 1fr 1fr;
-            align-items: baseline;
-            padding: 15px 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        .goal-name {
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            color: var(--blue-accent);
-            font-weight: 600;
-        }
-
-        .iam-text {
-            font-size: 1rem;
-            color: var(--text-muted);
-            padding-right: 20px;
-        }
-
-        .iwill-text {
-            font-size: 1.05rem;
-            color: var(--text-main);
-            font-weight: 500;
-        }
-
-        /* --- 5. TABLEAU ROADMAP 120 JOURS --- */
-        .roadmap-table-container {
-            margin-bottom: 70px;
-            overflow-x: auto;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            text-align: left;
-            font-size: 0.9rem;
-        }
-
-        th {
-            padding: 12px 15px;
-            border-bottom: 1px solid var(--blue-accent);
-            color: var(--blue-accent);
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-size: 0.75rem;
-        }
-
-        td {
-            padding: 18px 15px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            vertical-align: top;
-        }
-
-        tr:hover td {
-            background-color: rgba(59, 130, 246, 0.03);
-        }
-
-        .td-timeline {
-            font-weight: 600;
-            color: var(--text-main);
-            white-space: nowrap;
-            width: 150px;
-        }
-
-        .td-block {
-            color: var(--text-main);
-            font-style: italic;
-        }
-
-        .td-traits {
-            color: var(--text-muted);
-        }
-
-        /* --- 6. SOP MINIMALISTE & PROTOCOLES --- */
-        .sop-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 30px;
-            margin-top: 20px;
-        }
-
-        .sop-item {
-            padding-right: 15px;
-        }
-
-        .sop-title {
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            color: var(--text-main);
-            margin-bottom: 12px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .sop-title::before {
-            content: '';
-            display: inline-block;
-            width: 6px;
-            height: 6px;
-            background-color: var(--blue-accent);
-        }
-
-        .sop-content {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            line-height: 1.6;
-        }
-
-        .sop-content strong {
-            color: var(--text-main);
-            font-weight: 600;
-        }
-
-        ul.minimal-list {
-            list-style: none;
-            margin-top: 8px;
-        }
-
-        ul.minimal-list li {
-            margin-bottom: 6px;
-            padding-left: 12px;
             position: relative;
+            margin-bottom: 40px;
+            height: 500px; /* Espace pour l'aura flottante */
         }
 
-        ul.minimal-list li::before {
-            content: '-';
+        /* Avatar Container (Central) */
+        .avatar-container { width: 300px; height: 450px; display: flex; justify-content: center; align-items: center; position: relative; z-index: 2; }
+        .avatar-svg { width: 100%; height: 100%; filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.15)); }
+
+        /* AURA ITEMS (FLOATING TEXT) */
+        .aura-item {
             position: absolute;
-            left: 0;
-            color: var(--blue-accent);
+            font-size: 1rem;
+            font-weight: 400;
+            letter-spacing: 2px;
+            color: var(--text-main);
+            transition: all 0.5s ease-in-out;
+            opacity: 1;
+            transform: translateX(0);
+            z-index: 1;
+            white-space: nowrap;
         }
 
-        @media (max-width: 800px) {
-            .avatar-floor-section { flex-direction: column; text-align: center; gap: 30px; }
-            .floor-col, .floor-col.right { width: 100%; text-align: center; }
-            .goal-row { grid-template-columns: 1fr; gap: 8px; }
-            .sop-grid { grid-template-columns: 1fr; gap: 25px; }
+        /* Keyframes pour FLOTTER douceument */
+        @keyframes float_mild {
+            0%, 100% { transform: translateY(0); opacity: 1; }
+            50% { transform: translateY(-5px); opacity: 0.8; }
         }
+
+        /* Application de l'animation de flottaison douce */
+        .aura-item { animation: float_mild 4s ease-in-out infinite; }
+        
+        /* Ajustements d'animation individuels pour décaler le rythme */
+        .pos-1 { animation-delay: 0.1s; }
+        .pos-2 { animation-delay: 1.1s; }
+        .pos-3 { animation-delay: 0.5s; }
+        .pos-4 { animation-delay: 1.5s; }
+        .pos-5 { animation-delay: 0.8s; }
+
+        /* Keyframes pour SWEEP (Disparition) */
+        .sweep-left-out { opacity: 0; transform: translateX(-30px); }
+        .sweep-right-out { opacity: 0; transform: translateX(30px); }
+        /* Keyframes pour APPEARANCE (Entrée) */
+        .sweep-in-pre { opacity: 0; transform: translateX(30px); } /* Vient de la droite */
+        .sweep-in-active { opacity: 1; transform: translateX(0); }
+
+        /* NAVIGATION LAYER (FLÈCHES) */
+        .nav-section { display: flex; align-items: center; justify-content: center; gap: 15px; margin-top: 5px; font-family: 'Courier New', Courier, monospace; }
+        .nav-btn { background: none; border: none; color: var(--blue-accent); font-size: 1.5rem; cursor: pointer; opacity: 0.6; transition: opacity 0.2s; }
+        .nav-btn:hover { opacity: 1; }
+        .layer-title { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 3px; color: var(--text-muted); width: 250px; text-align: center; }
+
+        /* --- 3. BLOCS ACTIFS --- */
+        .active-blocks-section { text-align: center; margin-bottom: 50px; padding: 30px 0; border-top: 1px solid var(--border-line); border-bottom: 1px solid var(--border-line); }
+        .block-type { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 3px; color: var(--blue-accent); margin-bottom: 8px; }
+        .block-content { font-size: 1.5rem; font-weight: 400; color: var(--text-main); letter-spacing: 0.5px; }
+        .cycle-info { font-size: 0.8rem; color: var(--text-muted); margin-top: 6px; }
+
+        /* --- 4. I AM / I WILL --- */
+        .goal-row { display: grid; grid-template-columns: 180px 1fr 1fr; align-items: baseline; padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+        .goal-name { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px; color: var(--blue-accent); }
+        .iam-text { font-size: 1rem; color: var(--text-muted); padding-right: 20px; }
+        .iwill-text { font-size: 1.05rem; color: var(--text-main); font-weight: 500; }
+
+        /* --- 5. TABLEAU ROADMAP --- */
+        table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem; margin-bottom: 50px; }
+        th { padding: 12px 15px; border-bottom: 1px solid var(--blue-accent); color: var(--blue-accent); font-weight: 600; text-transform: uppercase; font-size: 0.75rem; }
+        td { padding: 18px 15px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); vertical-align: top; color: var(--text-muted); }
+        .td-timeline { font-weight: 600; color: var(--text-main); white-space: nowrap; width: 150px; }
+        .td-block { color: var(--text-main); font-style: italic; }
+
+        /* --- 6. SOP MINIMALISTE --- */
+        .sop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 20px; }
+        .sop-title { font-size: 0.85rem; text-transform: uppercase; color: var(--text-main); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+        .sop-title::before { content: ''; display: inline-block; width: 6px; height: 6px; background-color: var(--blue-accent); }
+        .sop-content { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+        .sop-content strong { color: var(--text-main); font-weight: 600; }
     </style>
 </head>
 <body>
 
     <header class="ceiling-section">
-        <div class="ceiling-label">[ Le Plafond // Maximum Deserved Abundance ]</div>
         <div class="ceiling-phrase">“Why I deserve to reach all my goals.”</div>
     </header>
 
-    <section class="avatar-floor-section">
-        <div class="floor-col">
-            <div>
-                <div class="floor-label">Stop-Loss 01</div>
-                <div class="floor-item">I AM HEALTHY</div>
-            </div>
-            <div>
-                <div class="floor-label">Stop-Loss 02</div>
-                <div class="floor-item">I AM WEALTHY</div>
-            </div>
-            <div>
-                <div class="floor-label">Stop-Loss 03</div>
-                <div class="floor-item">I AM CALM</div>
-            </div>
-        </div>
-
+    <section class="avatar-section">
         <div class="avatar-container">
             <svg class="avatar-svg" viewBox="0 0 200 400" xmlns="http://www.w3.org/2000/svg">
-                <g stroke="#ffffff" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="100" cy="55" r="16"/>
-                    <path d="M 100 71 L 100 82 M 68 90 Q 100 82 132 90"/>
-                    <path d="M 68 90 L 78 165 L 74 205 L 126 205 L 122 165 L 132 90"/>
-                    <line x1="100" y1="82" x2="100" y2="205" stroke="#3b82f6" stroke-width="1" stroke-dasharray="3 3"/>
-                    <path d="M 68 90 Q 56 145 52 195 Q 50 215 54 225"/>
-                    <path d="M 132 90 Q 144 145 148 195 Q 150 215 146 225"/>
-                    <path d="M 74 205 L 77 290 L 74 365 L 68 380"/>
-                    <path d="M 126 205 L 123 290 L 126 365 L 132 380"/>
-                    <circle cx="100" cy="52" r="2" fill="#3b82f6" stroke="none"/>
+                <g stroke="#ffffff" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M 100 40 Q 116 40 116 56 Q 116 72 100 72 Q 84 72 84 56 Q 84 40 100 40"/>
+                    <path d="M 88 71 Q 100 78 112 71"/>
+                    <path d="M 68 85 Q 85 75 100 75 Q 115 75 132 85"/>
+                    <path d="M 68 85 L 75 150 Q 85 145 100 145 Q 115 145 125 150 L 132 85"/>
+                    <path d="M 100 75 L 100 200" stroke="rgba(255,255,255,0.08)"/> <path d="M 80 100 Q 100 95 120 100 M 80 115 Q 100 110 120 115 M 80 130 Q 100 125 120 130" stroke="rgba(255,255,255,0.15)"/> <path d="M 75 150 L 70 205 L 130 205 L 125 150"/>
+                    <path d="M 68 85 Q 52 140 48 190 Q 45 220 50 235"/> <path d="M 75 150 Q 62 160 58 200 Q 56 215 58 230"/> <path d="M 132 85 Q 148 140 152 190 Q 155 220 150 235"/> <path d="M 125 150 Q 138 160 142 200 Q 144 215 142 230"/> <path d="M 50 235 Q 46 245 46 255 Q 46 265 52 265"/> <path d="M 150 235 Q 154 245 154 255 Q 154 265 148 265"/> <path d="M 70 205 Q 65 290 68 370 Q 62 385 62 390"/> <path d="M 85 205 Q 85 290 82 370 L 75 390"/> <path d="M 130 205 Q 135 290 132 370 Q 138 385 138 390"/> <path d="M 115 205 Q 115 290 118 370 L 125 390"/> <circle cx="100" cy="56" r="1.5" fill="#3b82f6" stroke="none"/>
                     <circle cx="100" cy="120" r="2.5" fill="#3b82f6" stroke="none"/>
                     <circle cx="100" cy="180" r="3.5" fill="#3b82f6" stroke="none"/>
                 </g>
             </svg>
         </div>
 
-        <div class="floor-col right">
-            <div>
-                <div class="floor-label">Stop-Loss 04</div>
-                <div class="floor-item">I AM INTELLIGENT</div>
-            </div>
-            <div>
-                <div class="floor-label">Stop-Loss 05</div>
-                <div class="floor-item">I AM CAPABLE</div>
-            </div>
-            <div>
-                <div class="floor-label">Statut Système</div>
-                <div class="floor-item" style="color: var(--blue-accent); font-size: 0.9rem;">[ 0% FRICTION ]</div>
-            </div>
+        <div id="aura-items-container"></div>
+        
+        <div class="nav-section">
+            <button class="nav-btn" onclick="prevLayer()"> < </button>
+            <div class="layer-title" id="layer-label"></div>
+            <button class="nav-btn" onclick="nextLayer()"> > </button>
         </div>
     </section>
 
     <section class="active-blocks-section">
         <div class="block-container">
-            <div class="block-type">Core Block (Fondation Fixe à Vie)</div>
+            <div class="block-type">Core Block (Fondation Fixe)</div>
             <div class="block-content">“Je suis Souverain de mon énergie, mon discernement est juste et tranchant.”</div>
         </div>
-
-        <div class="block-container" style="margin-top: 40px;">
-            <div class="block-type" id="building-label">Building Block (Actualisation Automatique)</div>
+        <div class="block-container" style="margin-top: 30px;">
+            <div class="block-type" id="building-label">Building Block</div>
             <div class="block-content" id="building-phrase">Chargement du cycle...</div>
             <div class="cycle-info" id="cycle-timer"></div>
-            <button class="reset-date-btn" onclick="resetStartDate()">[ Réinitialiser le Jour 1 à aujourd'hui ]</button>
+        </div>
+    </section>
+
+    <section style="margin-bottom: 50px;">
+        <div class="goal-row">
+            <div class="goal-name">01. Abondance</div>
+            <div class="iam-text">I am intelligent. I am consistent. I am focused.</div>
+            <div class="iwill-text">I command absolute financial abundance.</div>
+        </div>
+        <div class="goal-row">
+            <div class="goal-name">02. Scalping</div>
+            <div class="iam-text">I am flowing. I am calm. I am a calculator.</div>
+            <div class="iwill-text">I execute every trade with World Cup mastery.</div>
+        </div>
+        <div class="goal-row">
+            <div class="goal-name">03. Mo Pai Qi</div>
+            <div class="iam-text">I am disciplined. I am patient. I am mastering.</div>
+            <div class="iwill-text">I embody the uncontested power of Mo Pai.</div>
+        </div>
+        <div class="goal-row">
+            <div class="goal-name">04. MMA / Ring</div>
+            <div class="iam-text">I am indefectible. I am strong. I am fast.</div>
+            <div class="iwill-text">I reign supreme in the ring as champion.</div>
+        </div>
+        <div class="goal-row" style="border-bottom: none;">
+            <div class="goal-name">05. Impact</div>
+            <div class="iam-text">I am powerful. I am influence. I am love & forgiveness.</div>
+            <div class="iwill-text">I will change the world.</div>
         </div>
     </section>
 
     <section>
-        <div class="section-title">Segmentation des Objectifs // I AM & I WILL</div>
-        <div class="iam-iwill-grid">
-            <div class="goal-row">
-                <div class="goal-name">01. Abondance</div>
-                <div class="iam-text">I am intelligent. I am consistent. I am focused.</div>
-                <div class="iwill-text">I command absolute financial abundance.</div>
-            </div>
-            <div class="goal-row">
-                <div class="goal-name">02. Scalping</div>
-                <div class="iam-text">I am flowing. I am calm. I am a calculator.</div>
-                <div class="iwill-text">I execute every trade with World Cup mastery.</div>
-            </div>
-            <div class="goal-row">
-                <div class="goal-name">03. Mo Pai Qi</div>
-                <div class="iam-text">I am disciplined. I am patient. I am mastering.</div>
-                <div class="iwill-text">I embody the uncontested power of Mo Pai.</div>
-            </div>
-            <div class="goal-row">
-                <div class="goal-name">04. MMA / Ring</div>
-                <div class="iam-text">I am indefectible. I am strong. I am fast.</div>
-                <div class="iwill-text">I reign supreme in the ring as champion.</div>
-            </div>
-            <div class="goal-row" style="border-bottom: none;">
-                <div class="goal-name">05. Impact</div>
-                <div class="iam-text">I am powerful. I am influence. I am love & forgiveness.</div>
-                <div class="iwill-text">I will change the world.</div>
-            </div>
-        </div>
+        <table>
+            <thead><tr><th>Timeline</th><th>Building Block (Sprint 30j)</th><th>Compétences Visées</th></tr></thead>
+            <tbody>
+                <tr><td class="td-timeline">Jour 1</td><td class="td-block">Aucun (Mise en place infrastructure)</td><td>Configuration Alpha/Thêta, ancrage du Noyau Profond.</td></tr>
+                <tr><td class="td-timeline">Jours 2 à 30 (C1)</td><td class="td-block">“Chaque action valide mon niveau d'exigence.”</td><td>Rigueur, Constance, Pragmatique, Focalisation.</td></tr>
+                <tr><td class="td-timeline">Jours 31 à 60 (C2)</td><td class="td-block">“Pourquoi mes décisions me mènent-elles toujours à la prospérité ?”</td><td>Stratégie, Rapidité, Perception (Order Flow), Prospérité.</td></tr>
+                <tr><td class="td-timeline">Jours 61 à 90 (C3)</td><td class="td-block">“J'exécute chaque plan jusqu'à son accomplissement total.”</td><td>Complétion (Anti-impatience), L'Imperméable, Résilience.</td></tr>
+                <tr><td class="td-timeline">Jours 91 à 120 (C4)</td><td class="td-block">“Mon impact est immédiat, mon adaptation est absolue.”</td><td>Présence (Magnétisme), Adaptation chirurgicale, Éloquence.</td></tr>
+            </tbody>
+        </table>
     </section>
 
-    <section>
-        <div class="section-title">Plan de Reprogrammation // Roadmap 120 Jours</div>
-        <div class="roadmap-table-container">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Timeline</th>
-                        <th>Focus Poupée</th>
-                        <th>Building Block (Sprint 30j)</th>
-                        <th>Traits & Compétences Visés</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td class="td-timeline">Jour 1</td>
-                        <td>Le Noyau Profond</td>
-                        <td class="td-block">Aucun (Mise en place infrastructure)</td>
-                        <td class="td-traits">Diagnostic Big Five, ancrage des 7 attributs du Noyau, configuration des alarmes Alpha/Thêta.</td>
-                    </tr>
-                    <tr>
-                        <td class="td-timeline">Jours 2 à 30<br><span style="font-size:0.75rem; color:var(--blue-accent);">CYCLE 1</span></td>
-                        <td>Action & Rigueur<br>(Algorithme/Exécution)</td>
-                        <td class="td-block">“Chaque action valide mon niveau d'exigence.”</td>
-                        <td class="td-traits">Constance, Rigueur (Discipline), Pragmatique, Focalisation (Anti-distraction).</td>
-                    </tr>
-                    <tr>
-                        <td class="td-timeline">Jours 31 à 60<br><span style="font-size:0.75rem; color:var(--blue-accent);">CYCLE 2</span></td>
-                        <td>Stratégie & Prospérité<br>(Croyances/Perception)</td>
-                        <td class="td-block">“Pourquoi mes décisions me mènent-elles toujours à la prospérité ?”</td>
-                        <td class="td-traits">Le Stratège (Anticipation), Rapidité (Exécution), Perception (Order Flow), Pouvoir Matériel.</td>
-                    </tr>
-                    <tr>
-                        <td class="td-timeline">Jours 61 à 90<br><span style="font-size:0.75rem; color:var(--blue-accent);">CYCLE 3</span></td>
-                        <td>Complétion & Résilience<br>(Croyances/Résilience)</td>
-                        <td class="td-block">“J'exécute chaque plan jusqu'à son accomplissement total.”</td>
-                        <td class="td-traits">La Complétude (Zéro avidité/impatience), L'Imperméable (Écran thermique), Résilience physique.</td>
-                    </tr>
-                    <tr>
-                        <td class="td-timeline">Jours 91 à 120<br><span style="font-size:0.75rem; color:var(--blue-accent);">CYCLE 4</span></td>
-                        <td>Présence & Impact<br>(Exécution Externe)</td>
-                        <td class="td-block">“Mon impact est immédiat, mon adaptation est absolue.”</td>
-                        <td class="td-traits">La Présence (Magnétisme/Rythme), L'Adaptabilité (Feintes/Pivot), Précision chirurgicale, Éloquence.</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </section>
-
-    <section style="border-top: 1px solid var(--border-line); padding-top: 40px;">
-        <div class="section-title">Standard Operating Procedure // Protocoles d'Urgence</div>
+    <section style="border-top: 1px solid var(--border-line); padding-top: 30px;">
         <div class="sop-grid">
             <div class="sop-item">
                 <div class="sop-title">Mantra Anti-Doute</div>
-                <div class="sop-content">
-                    À prononcer à voix haute dès qu'une envie de perfectionnisme, de modification du plan ou d'hésitation survient en journée :
-                    <div style="margin-top: 10px; padding-left: 10px; border-left: 2px solid var(--blue-accent); color: var(--text-main); font-weight: 500;">
-                        “Je sais que rien n'est parfait. Ma décision d'avancer est irrévocable.”
-                    </div>
-                </div>
+                <div class="sop-content">“Je sais que rien n'est parfait. Ma décision d'avancer est irrévocable.”</div>
             </div>
-
             <div class="sop-item">
-                <div class="sop-title">Homéostasie (Jours 5 à 15)</div>
-                <div class="sop-content">
-                    Fenêtre critique où le cerveau bloque la dopamine pour tenter de te ramener à l'ancienne zone de confort[cite: 503].
-                    <ul class="minimal-list">
-                        <li><strong>Règle des 80% (Micro-doses) :</strong> Réduis l'effort initial pour passer sous le radar du thermostat[cite: 512, 513].</li>
-                        <li><strong>Objectif :</strong> Accumuler des preuves d'exécution sans déclencher l'alerte de stress[cite: 513].</li>
-                    </ul>
-                </div>
+                <div class="sop-title">Homéostasie (Jours 5-15)</div>
+                <div class="sop-content">Règle des 80% (Micro-doses) : Réduis l'effort pour passer sous le radar.</div>
             </div>
-
             <div class="sop-item">
                 <div class="sop-title">Protocole Zéro Dopamine</div>
-                <div class="sop-content">
-                    En cas de jour de brouillard mental total où le corps refuse d'agir, exécution non négociable du minimum vital[cite: 508, 509]:
-                    <ul class="minimal-list">
-                        <li><strong>Trading :</strong> 5 minutes de lecture d'order flow SANS prendre de trade[cite: 509].</li>
-                        <li><strong>Physique/Qi :</strong> 10 pompes OU 3 minutes de posture de l'arbre (Yiquan / Mo Pai)[cite: 509].</li>
-                    </ul>
-                </div>
+                <div class="sop-content">Minimum vital non négociable (5m lecture OF, 10 pompes OU Posture Arbre).</div>
             </div>
         </div>
     </section>
 
     <script>
-        function updateBuildingBlock() {
-            // Récupère la date de début dans le localStorage ou fixe au 18 Juillet 2026 par défaut
-            let startDateStr = localStorage.getItem('sovereign_start_date');
-            if (!startDateStr) {
-                startDateStr = '2026-07-18';
-                localStorage.setItem('sovereign_start_date', startDateStr);
-            }
+        // --- POUPÉES RUSSES (LAYERS DATA) ---
+        const layersData = [
+            { id: 0, label: "SOL IDENTITAIRE (STOP-LOSS)", statements: ["HEALTHY", "WEALTHY", "CALM", "INTELLIGENT", "CAPABLE"] },
+            { id: 1, label: "LE NOYAU CENTRAL (IDENTITY)", statements: ["SOUVERAIN ÉNERGÉTIQUE", "DISCERNEMENT TRANCHANT", "PRAGMATISME BRUT", "ACTION IMPARFAITE DOMINE", "COMPLÉTITUDE IRREVOCABLE"] },
+            { id: 2, label: "POUPÉE RUSSES: PERCEPTION EXTERNE", statements: ["IMPACT IMMÉDIAT", "ADAPTATION ABSOLUE", "PRÉCISION CHIRURGICALE", "ÉLOQUENCE MAGNETIQUE", "CHAMPION / MAÎTRE"] }
+        ];
 
+        let currentLayerIndex = 0;
+        const container = document.getElementById('aura-items-container');
+        const labelEl = document.getElementById('layer-label');
+
+        // Cartographie des positions absolues autour de l'avatar (L/R/T/B)
+        const positions = [
+            { top: '10%', left: '10%' },    // Pos 1: Haut Gauche
+            { top: '50%', left: '10%' },    // Pos 2: Milieu Gauche
+            { top: '10%', right: '10%' },   // Pos 3: Haut Droite
+            { top: '50%', right: '10%' },   // Pos 4: Milieu Droite
+            { top: '2%', left: '50%', transform: 'translateX(-50%)' } // Pos 5: Haut Centre (Tête)
+        ];
+
+        function renderLayer(index, direction) {
+            // Appliquer l'animation de sweep out aux items existants
+            const currentItems = container.querySelectorAll('.aura-item');
+            currentItems.forEach(item => {
+                item.classList.add(direction === 'next' ? 'sweep-left-out' : 'sweep-right-out');
+            });
+
+            // Attendre la fin de l'animation de sortie
+            setTimeout(() => {
+                container.innerHTML = '';
+                const data = layersData[index];
+                labelEl.innerText = data.label;
+
+                data.statements.forEach((statement, i) => {
+                    const itemEl = document.createElement('div');
+                    itemEl.className = `aura-item pos-${i + 1} sweep-in-pre`;
+                    itemEl.innerText = statement;
+                    
+                    // Appliquer la position cartographiée
+                    const pos = positions[i];
+                    for (let key in pos) { itemEl.style[key] = pos[key]; }
+                    
+                    container.appendChild(itemEl);
+
+                    // Forcer l'animation d'entrée
+                    requestAnimationFrame(() => {
+                        itemEl.classList.add('sweep-in-active');
+                    });
+                });
+            }, 500); // Durée du sweep out
+        }
+
+        function nextLayer() {
+            currentLayerIndex = (currentLayerIndex + 1) % layersData.length;
+            renderLayer(currentLayerIndex, 'next');
+        }
+
+        function prevLayer() {
+            currentLayerIndex = (currentLayerIndex - 1 + layersData.length) % layersData.length;
+            renderLayer(currentLayerIndex, 'prev');
+        }
+
+        // --- ACTUALISATION AUTOMATIQUE DU BUILDING BLOCK ---
+        function updateBuildingBlock() {
+            let startDateStr = localStorage.getItem('sovereign_start_date');
+            if (!startDateStr) { startDateStr = '2026-07-18'; localStorage.setItem('sovereign_start_date', startDateStr); }
             const startDate = new Date(startDateStr);
             const now = new Date();
-            
-            // Calcul du nombre de jours écoulés (Jour 1 = premier jour)
             const diffTime = now - startDate;
             let daysElapsed = Math.floor(diffTime / (1000 * 60 * 60 * 24)) + 1;
             if (daysElapsed < 1) daysElapsed = 1;
-
             const phraseEl = document.getElementById('building-phrase');
             const timerEl = document.getElementById('cycle-timer');
-            const labelEl = document.getElementById('building-label');
-
+            const labelBBEl = document.getElementById('building-label');
             let currentCycle = 1;
             let phrase = "";
-
-            if (daysElapsed <= 30) {
-                currentCycle = 1;
-                phrase = "“Chaque action valide mon niveau d'exigence.”";
-            } else if (daysElapsed <= 60) {
-                currentCycle = 2;
-                phrase = "“Pourquoi mes décisions me mènent-elles toujours à la prospérité ?”";
-            } else if (daysElapsed <= 90) {
-                currentCycle = 3;
-                phrase = "“J'exécute chaque plan jusqu'à son accomplissement total.”";
-            } else {
-                currentCycle = 4;
-                phrase = "“Mon impact est immédiat, mon adaptation est absolue.”";
-            }
-
-            labelEl.innerText = `Building Block // Cycle 0${currentCycle} (Actif)`;
+            if (daysElapsed <= 30) { currentCycle = 1; phrase = "“Chaque action valide mon niveau d'exigence.”"; }
+            else if (daysElapsed <= 60) { currentCycle = 2; phrase = "“Pourquoi mes décisions me mènent-elles toujours à la prospérité ?”"; }
+            else if (daysElapsed <= 90) { currentCycle = 3; phrase = "“J'exécute chaque plan jusqu'à son accomplissement total.”"; }
+            else { currentCycle = 4; phrase = "“Mon impact est immédiat, mon adaptation est absolue.”"; }
+            labelBBEl.innerText = `Building Block Cycle 0${currentCycle}`;
             phraseEl.innerText = phrase;
-            timerEl.innerText = `[ JOUR ${daysElapsed} SUR 120 // ROTATION AUTOMATIQUE ]`;
+            timerEl.innerText = `[ JOUR ${daysElapsed} / 120 // ROTATION AUTOMATIQUE ]`;
         }
 
-        function resetStartDate() {
-            const today = new Date().toISOString().split('T')[0];
-            localStorage.setItem('sovereign_start_date', today);
-            updateBuildingBlock();
-            alert("Le Jour 1 a été réinitialisé à la date d'aujourd'hui.");
-        }
-
-        // Exécution au chargement
-        updateBuildingBlock();
+        // --- INITIALISATION ---
+        renderLayer(0, 'next'); // Chargement initial (Poupée 0: Sol)
+        updateBuildingBlock(); // Chargement du BB
     </script>
 </body>
 </html>
